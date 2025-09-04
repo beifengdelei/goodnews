@@ -1,7 +1,5 @@
 package com.jjc.goodnews.utils
 
-import androidx.compose.runtime.snapshots.SnapshotApplyResult
-
 object Constant {
 
     /**
