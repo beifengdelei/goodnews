@@ -8,10 +8,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.jjc.goodnews.ui.theme.MyApplicationTheme
+import dagger.hilt.android.AndroidEntryPoint
+import com.jjc.goodnews.viewmodel.MainViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,11 +27,23 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Greeting("Android")
+                    initData()
                 }
             }
         }
     }
+}
+
+@Composable
+fun initData(viewModel: MainViewModel = viewModel()){
+    val dataState = viewModel.result.observeAsState()
+    dataState.value?.let {
+        val orNull = it.getOrNull()
+        if (orNull != null) {
+            Greeting(name = orNull.msg)
+        }
+    }
+
 }
 
 @Composable
