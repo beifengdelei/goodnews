@@ -13,6 +13,5 @@ open class BaseRepository {
                 Result.failure(e)
             }
             //通知数据变化
-            emit(result)
-        }
+            emit(result) }
 }

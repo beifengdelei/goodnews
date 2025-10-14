@@ -87,15 +87,34 @@ fun MainScreen(news:List<NewsItem>) {
 fun initData(viewModel: MainViewModel = viewModel()) {
     val dataState = viewModel.result.observeAsState()
     dataState.value?.let { result ->
-        result.getOrNull()?.result?.newslist?.let {
-            MainScreen(it)
+        result.getOrNull()?.result?.newslist?.let { 
+            MainScreen(news = it)
         }
-//        val orNull = it.getOrNull()
-//        if (orNull != null) {
-//            Greeting(name = orNull.msg)
-//        }
     }
+//    dataState.value?.let { result ->
+//        result.getOrNull()?.result?.newslist?.let {
+//            val all = App.database.newsItemDao().getAll()
+//            MainScreen(all)
+//        }
+////        result.getOrNull()?.let {
+////            MainScreen(news = it)
+////        }
+//    }
 
+//    val all = App.database.newsItemDao().getAll()
+//    Log.v("list","The data list size is :"+all.size)
+//    all?.let {
+//        MainScreen(news = it)
+//    }
+
+//    val itemList = App.database.newsItemDao().getAll()
+//    Log.v("MainActivity","The itemList size is :"+itemList);
+//    App.database.newsItemDao().getAll()?.let { result->
+//        result.isNullOrEmpty()?.let {
+//            MainScreen(news = result)
+//        }
+//
+//    }
 }
 
 @Composable
@@ -113,14 +132,14 @@ fun BodyContent(news:List<NewsItem>,modifier: Modifier = Modifier){
                     modifier = Modifier.padding(0.dp, 10.dp)
                 )
                 Text(text = new.source, fontSize = 12.sp)
-                Row(modifier = Modifier.padding(0.dp, 10.dp)) {
-                    Text(text = new.description, fontSize = 12.sp)
-                    Text(
-                        text = new.ctime,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(8.dp, 0.dp)
-                    )
-                }
+//                Row(modifier = Modifier.padding(0.dp, 10.dp)) {
+//                    Text(text = new.description, fontSize = 12.sp)
+//                    Text(
+//                        text = new.ctime,
+//                        fontSize = 12.sp,
+//                        modifier = Modifier.padding(8.dp, 0.dp)
+//                    )
+//                }
             }
             Divider(
                 modifier = Modifier.padding(horizontal = 8.dp),
